@@ -1,0 +1,73 @@
+{
+  "name": "googlehealth-mcp",
+  "version": "1.5.0",
+  "description": "Unofficial MCP server for Google Health API data (Fitbit, Pixel Watch): sleep, HRV, resting HR, activity and more, for Claude. Runs locally (Claude Desktop) or on Cloudflare Workers (Claude web + mobile).",
+  "mcpName": "io.github.stasnowaczyk/google-health-mcp",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://stasnowaczyk.github.io/google-health-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stasnowaczyk/google-health-mcp.git"
+  },
+  "bugs": "https://github.com/stasnowaczyk/google-health-mcp/issues",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "google-health",
+    "fitbit",
+    "pixel-watch",
+    "claude",
+    "health",
+    "sleep",
+    "hrv",
+    "wearables"
+  ],
+  "bin": {
+    "google-health-mcp": "src/local/cli.js"
+  },
+  "files": [
+    "src/core",
+    "src/local",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md"
+  ],
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "setup": "node src/local/setup.js",
+    "status": "node src/local/setup.js --status",
+    "logout": "node src/local/setup.js --logout",
+    "start": "node src/local/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "agents": "^0.38.1",
+    "hono": "^5.0.1",
+    "wrangler": "^4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "GOOGLE_CLIENT_ID": {
+        "description": "Client ID of your Google Cloud OAuth client (Web application). See README, Step 1."
+      },
+      "GOOGLE_CLIENT_SECRET": {
+        "description": "Client secret of the same Google OAuth client."
+      }
+    }
+  }
+}
